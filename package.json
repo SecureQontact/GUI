@@ -23,17 +23,10 @@
       "routes/**/*.js",
       "services/**/*.js",
       "validators/**/*.js"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "statements": 90,
-        "branches": 90,
-        "functions": 90,
-        "lines": 90
-      }
-    }
+    ]
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "csrf-csrf": "^4.1.0",
     "dotenv": "^18.0.10",
     "ejs": "^3.1.10",

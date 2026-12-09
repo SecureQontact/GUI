@@ -1,6 +1,15 @@
-var express = require('express');
-var path = require('path');
-var logger = require('morgan');
+const express = require('express');
+const path = require('path');
+const logger = require('morgan');
+const helmet = require('helmet');
+const session = require('express-session');
+const cookieParser = require('cookie-parser');
+
+const { config } = require('./config');
+const { csrfProtection } = require('./middleware/csrf');
+const locals = require('./middleware/locals');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+const pagesRouter = require('./routes/pages');
 
 var app = express();
 
@@ -9,27 +18,48 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 app.disable('x-powered-by');
 
+Object.assign(app.locals, { title: '', currentUser: null, csrfToken: '', flash: [] });
+
+// security headers
+app.use(helmet({
+  contentSecurityPolicy: {
+    useDefaults: false,
+    directives: {
+      defaultSrc: ["'self'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+    },
+  },
+}));
+
 if (process.env.NODE_ENV !== 'test') {
   app.use(logger('dev'));
 }
 
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(cookieParser())
 
-// route temporanea: verrà sostituita da routes/pages.js
-app.get('/', (req, res) => {
-  res.send('Qontact GUI');
-});
+app.use(session({
+  name: 'sid',
+  secret: config.sessionSecret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: config.isProduction,
+    maxAge: 30*60*1000,
+  }
+}))
 
-// catch error 404
-app.use((req, res) => {
-  res.status(404).send('Not found');
-});
+app.use(csrfProtection);
+app.use(locals);
 
-// error handler
-app.use(function(err, req, res, next) {
-  console.error(err);
-  res.status(500).send('Internal server error');
-});
+// routes
+app.use('/', pagesRouter);
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
