@@ -10,6 +10,7 @@ const { csrfProtection } = require('./middleware/csrf');
 const locals = require('./middleware/locals');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const pagesRouter = require('./routes/pages');
+const authRouter = require('./routes/auth');
 
 var app = express();
 
@@ -58,6 +59,7 @@ app.use(locals);
 
 // routes
 app.use('/', pagesRouter);
+app.use('/', authRouter);
 
 app.use(notFound);
 app.use(errorHandler);
