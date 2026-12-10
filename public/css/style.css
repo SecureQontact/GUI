@@ -1,0 +1,91 @@
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #1e40af;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--primary); }
+
+/* Navbar */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary);
+  color: #fff;
+}
+nav a { color: #fff; text-decoration: none; }
+nav > a:first-child { font-weight: 700; font-size: 1.2rem; margin-right: auto; }
+nav form { margin: 0; }
+nav button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+nav button:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Layout */
+main { flex: 1; width: 100%; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+footer { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Flash messages */
+.flash { padding: 0.75rem 1rem; border-radius: var(--radius); margin: 0 0 1rem; }
+.flash-success { background: var(--success-bg); color: var(--success); }
+.flash-error { background: var(--danger-bg); color: var(--danger); }
+
+/* Card (login / register) */
+.card {
+  background: var(--surface);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.card h1 { margin-top: 0; }
+.subtitle { color: var(--muted); margin-top: -0.5rem; }
+
+/* Forms */
+.form { display: flex; flex-direction: column; }
+.form label { font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.form input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+.form input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+.form-error { background: var(--danger-bg); color: var(--danger); padding: 0.75rem 1rem; border-radius: var(--radius); }
+.field-error { color: var(--danger); font-size: 0.9rem; margin: 0.25rem 0 0; }
+.form-footer { text-align: center; margin-bottom: 0; color: var(--muted); }
+
+/* Buttons */
+.btn { padding: 0.65rem 1rem; border: none; border-radius: var(--radius); font-size: 1rem; cursor: pointer; }
+.btn-primary { background: var(--primary); color: #fff; margin-top: 1.25rem; }
+.btn-primary:hover { background: var(--primary-dark); }

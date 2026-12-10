@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1>Log in</h1>
+  <p class="subtitle">Access your Qontact account.</p>
+
+  <% if (error) { %>
+    <p class="form-error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form method="post" action="/login" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= username %>"
+           autocomplete="username" required maxlength="150" autofocus>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password"
+           autocomplete="current-password" required maxlength="128">
+
+    <button type="submit" class="btn btn-primary">Log in</button>
+  </form>
+
+  <p class="form-footer">Don't have an account? <a href="/register">Register</a></p>
+</section>
+<%- include('../partials/footer') %>
