@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const authService = require('../services/authService');
+const { authLimiter } = require('../middleware/rateLimit');
 
 function startSession(req, res, next, token, user) {
     req.session.regenerate((err) => {
@@ -26,7 +27,7 @@ router.get('/login', (req, res) => {
     res.render('auth/login', { title: 'Login', error: null, username: '' });
 });
 
-router.post('/login', async (req, res, next) => {
+router.post('/login', authLimiter, async (req, res, next) => {
     const username = (req.body.username || '').trim();
     const password = (req.body.password || '');
 
@@ -71,13 +72,13 @@ router.post('/logout', async (req, res, next) => {
 // --- REGISTER ---
 
 router.get('/register', (req,res) => {
-   if(req.session.user) {
-    res.redirect('/login');
-   } 
-   res.render('auth/register', { title: 'Register', errors: {}, values: {} });
+    if(req.session.user) {
+        return res.redirect('/');
+    } 
+    res.render('auth/register', { title: 'Register', errors: {}, values: {} });
 });
 
-router.post('/register', async (req, res, next) => {
+router.post('/register', authLimiter, async (req, res, next) => {
     const values = { 
         username: (req.body.username || '').trim(),
         email: (req.body.email || '').trim(),
