@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<% const displayName = currentUser.firstName || currentUser.username; %>
+
+<h1>Profile</h1>
+
+<section class="panel profile">
+  <div class="avatar"><%= displayName.charAt(0).toUpperCase() %></div>
+  <dl class="profile-data">
+    <dt>Name</dt>
+    <dd><%= currentUser.firstName || '-' %></dd>
+
+    <dt>Username</dt>
+    <dd><%= currentUser.username %></dd>
+
+    <dt>Role</dt>
+    <dd><span class="badge"><%= currentUser.role || 'No role' %></span></dd>
+  </dl>
+</section>
+
+<%- include('partials/footer') %>
