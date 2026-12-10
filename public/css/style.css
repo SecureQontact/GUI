@@ -93,6 +93,11 @@ footer { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.9r
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 .form-field { display: flex; flex-direction: column; min-width: 0; }
 
+/* Error page */
+.error-card { text-align: center; }
+.error-card h1 { color: var(--danger); }
+a.btn { display: inline-block; text-decoration: none; }
+
 
 @media (max-width: 480px) {
   .form-row { grid-template-columns: 1fr; }
