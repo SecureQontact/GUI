@@ -16,6 +16,8 @@ function startSession(req, res, next, token, user) {
     });
 }
 
+// --- LOGIN ---
+
 router.get('/login', (req, res) => {
     if(req.session.user) {
         return res.redirect('/');
@@ -47,6 +49,8 @@ router.post('/login', async (req, res, next) => {
     }
 });
 
+// --- LOGOUT ---
+
 router.post('/logout', async (req, res, next) => {
     const token = req.session.token; 
     if(token) {
@@ -63,5 +67,37 @@ router.post('/logout', async (req, res, next) => {
         res.redirect('/login');
     });
 });
+
+// --- REGISTER ---
+
+router.get('/register', (req,res) => {
+   if(req.session.user) {
+    res.redirect('/login');
+   } 
+   res.render('auth/register', { title: 'Register', errors: {}, values: {} });
+});
+
+router.post('/register', async (req, res, next) => {
+    const values = { 
+        username: (req.body.username || '').trim(),
+        email: (req.body.email || '').trim(),
+        firstName: (req.body.firstName || '').trim(),
+        lastName: (req.body.lastName || '').trim()
+    }
+    try {
+        const token = await authService.register({ 
+            ...values,
+            password1: req.body.password1,
+            password2: req.body.password2
+        });
+        const user = await authService.getMe(token);
+        startSession(req, res, next, token, user);
+    } catch (err) {
+        if(err.status === 400) {
+            return res.status(400).render('auth/register', { title: 'Register', errors: err.data || {}, values});
+        }
+        return next(err);
+    }
+})
 
 module.exports = router;
