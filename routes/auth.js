@@ -47,4 +47,21 @@ router.post('/login', async (req, res, next) => {
     }
 });
 
+router.post('/logout', async (req, res, next) => {
+    const token = req.session.token; 
+    if(token) {
+        try {
+            await authService.logout(token);
+        } catch {
+            // ignore: we log out locally anyway
+        }
+    }
+
+    req.session.destroy((err) => {
+        if(err) return next(err);
+        res.clearCookie('sid');
+        res.redirect('/login');
+    });
+});
+
 module.exports = router;
