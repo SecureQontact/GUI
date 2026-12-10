@@ -1,4 +1,40 @@
 <%- include('partials/header') %>
-<h1>Qontact</h1>
-<p>Academic directory with protected calls.</p>
+
+<% if (!currentUser) { %>
+  <section class="hero">
+    <h1>Welcome to Qontact</h1>
+    <p>The academic directory with protected calls. Ask a professor for temporary permission
+       to call them: phone numbers are never shared.</p>
+    <div class="hero-actions">
+      <a href="/login" class="btn btn-primary">Log in</a>
+      <a href="/register" class="btn btn-secondary">Register</a>
+    </div>
+  </section>
+
+<% } else { %>
+  <% const displayName = currentUser.firstName || currentUser.username; %>
+  <h1>Welcome, <%= displayName %>!</h1>
+
+  <div class="dashboard">
+    <section class="panel">
+    <% if (currentUser.role === 'Professor') { %>
+        <h2>Authorized students</h2>
+        <p class="muted">Students who can currently call you will appear here.</p>
+    <% } else { %>
+        <h2>Contacts</h2>
+        <p class="muted">Professors you can currently call will appear here.</p>
+    <% } %>
+    <a href="/requests">See all requests</a>
+    </section>
+
+    <aside class="panel profile-mini">
+      <div class="avatar"><%= displayName.charAt(0).toUpperCase() %></div>
+      <p class="profile-name"><%= displayName %></p>
+      <p class="muted">@<%= currentUser.username %></p>
+      <span class="badge"><%= currentUser.role || 'No role' %></span>
+      <a href="/profile">View profile</a>
+    </aside>
+  </div>
+<% } %>
+
 <%- include('partials/footer') %>
