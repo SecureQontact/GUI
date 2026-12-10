@@ -10,14 +10,14 @@ async function getMe(token) {
     return {
         id: data.pk,
         username: data.username,
-        firstName: data.firstName,
+        firstName: data.first_Name,
         // TODO: remove fallback once the backend exposes role on /auth/user
         role: data.role || null
     }
 }
 
 async function logout(token) {
-    await api.post('/auth/logout', {}, { token });   
+    await api.post('/auth/logout', {}, { token });
 }
 
 async function register(form) {
