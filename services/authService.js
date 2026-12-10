@@ -10,9 +10,8 @@ async function getMe(token) {
     return {
         id: data.pk,
         username: data.username,
-        firstName: data.first_Name,
-        // TODO: remove fallback once the backend exposes role on /auth/user
-        role: data.role || null
+        firstName: data.first_name,
+        role: data.role
     }
 }
 
