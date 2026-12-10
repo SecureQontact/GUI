@@ -1,0 +1,10 @@
+<aside class="sidebar" aria-label="Main menu">
+  <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+  <% if (currentUser.role === 'Student') { %>
+    <a href="/professors" class="<%= currentPath === '/professors' ? 'active' : '' %>">Professors</a>
+  <% } %>
+  <% if (currentUser.role === 'Student' || currentUser.role === 'Professor') { %>
+    <a href="/requests" class="<%= currentPath === '/requests' ? 'active' : '' %>">Requests</a>
+  <% } %>
+  <a href="/profile" class="<%= currentPath === '/profile' ? 'active' : '' %>">Profile</a>
+</aside>

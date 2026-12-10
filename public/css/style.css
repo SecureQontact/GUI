@@ -38,7 +38,6 @@ nav {
   color: #fff;
 }
 nav a { color: #fff; text-decoration: none; }
-nav > a:first-child { font-weight: 700; font-size: 1.2rem; margin-right: auto; }
 nav form { margin: 0; }
 nav button {
   background: transparent;
@@ -51,7 +50,16 @@ nav button {
 nav button:hover { background: rgba(255, 255, 255, 0.15); }
 
 /* Layout */
-main { flex: 1; width: 100%; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+.layout { flex: 1; width: 100%; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.layout.with-sidebar {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.with-sidebar main { padding: 2rem; }
+main { min-width: 0; }
 footer { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.9rem; }
 
 /* Flash messages */
@@ -97,6 +105,31 @@ footer { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.9r
 .error-card { text-align: center; }
 .error-card h1 { color: var(--danger); }
 a.btn { display: inline-block; text-decoration: none; }
+
+/* Top bar */
+nav a { padding: 0.35rem 0.6rem; border-radius: var(--radius); }
+nav a:hover { background: rgba(255, 255, 255, 0.15); }
+nav .brand { font-weight: 700; font-size: 1.2rem; margin-right: auto; }
+nav .nav-user { opacity: 0.85; }
+
+/* Sidebar */
+.sidebar {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sidebar a { padding: 0.55rem 0.75rem; border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.sidebar a:hover { background: var(--bg); }
+.sidebar a.active { background: var(--primary); color: #fff; }
+
+
+@media (max-width: 700px) {
+  .layout.with-sidebar { grid-template-columns: 1fr; }
+}
 
 
 @media (max-width: 480px) {
