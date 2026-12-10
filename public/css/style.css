@@ -115,9 +115,8 @@ nav .nav-user { opacity: 0.85; }
 /* Sidebar */
 .sidebar {
   background: var(--surface);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  padding: 0.75rem;
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -175,12 +174,12 @@ nav .nav-user { opacity: 0.85; }
   margin: 0.5rem 0;
 }
 
-
 @media (max-width: 700px) {
   .layout.with-sidebar { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+  .with-sidebar main { padding: 1rem; }
   .dashboard { grid-template-columns: 1fr; }
 }
-
 
 @media (max-width: 480px) {
   .form-row { grid-template-columns: 1fr; }
