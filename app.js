@@ -46,6 +46,7 @@ app.use(session({
   secret: config.sessionSecret,
   resave: false,
   saveUninitialized: false,
+  rolling:true,
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
