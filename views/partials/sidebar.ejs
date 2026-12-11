@@ -1,6 +1,6 @@
 <aside class="sidebar" aria-label="Main menu">
   <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
-  <% if (currentUser.role === 'Student') { %>
+  <% if (currentUser.role === 'Student' || currentUser.role === 'Professor') { %>
     <a href="/professors" class="<%= currentPath === '/professors' ? 'active' : '' %>">Professors</a>
   <% } %>
   <% if (currentUser.role === 'Student' || currentUser.role === 'Professor') { %>

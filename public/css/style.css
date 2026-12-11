@@ -181,6 +181,52 @@ nav .nav-user { opacity: 0.85; }
 .profile-data dd { margin: 0; }
 .profile-data .badge { margin: 0; }
 
+/* Tables (professors, requests) */
+.table-wrapper { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th,
+.table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover { background: var(--bg); }
+.table-action { text-align: right; white-space: nowrap; }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.9rem; }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+/* Request form */
+.form-panel { max-width: 640px; }
+.form-panel > p:first-child { margin-top: 0; }
+.form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  resize: vertical;
+}
+.form textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+.hint { font-size: 0.85rem; margin: 0.25rem 0 0; }
+.form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
+.form-actions .btn { margin-top: 0; }
+
+/* Hidden text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 @media (max-width: 700px) {
   .layout.with-sidebar { grid-template-columns: 1fr; }
   .sidebar { border-right: none; border-bottom: 1px solid var(--border); }

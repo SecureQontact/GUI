@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<h1>Request contact</h1>
+
+<section class="panel form-panel">
+  <p class="muted">
+    Explain why you need to call this professor. If they approve, you will be able
+    to start a call for a limited time. Their phone number is never shown to you.
+  </p>
+
+  <% if (errors.non_field_errors || errors.professor) { %>
+    <p class="form-error" role="alert">
+      <%= [].concat(errors.non_field_errors || [], errors.professor || []).join(' ') %>
+    </p>
+  <% } %>
+
+  <form class="form" method="post" action="/requests">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="professor" value="<%= professorId %>">
+
+    <label for="motivation">Motivation</label>
+    <textarea id="motivation" name="motivation" rows="6" minlength="20" maxlength="500" required><%= motivation %></textarea>
+    <p class="muted hint">Between 20 and 500 characters.</p>
+    <% if (errors.motivation) { %>
+      <p class="field-error"><%= errors.motivation.join(' ') %></p>
+    <% } %>
+
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="/professors">Cancel</a>
+      <button class="btn btn-primary" type="submit">Send request</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>
