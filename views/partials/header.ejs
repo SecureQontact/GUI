@@ -8,5 +8,7 @@
 </head>
 <body>
 <%- include('navbar') %>
-<main>
-<%- include('flash') %>
+<div class="layout<%= currentUser ? ' with-sidebar' : '' %>">
+  <% if (currentUser) { %><%- include('sidebar') %><% } %>
+  <main>
+  <%- include('flash') %>

@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1>Create an account</h1>
+  <p class="subtitle">Students only. Use your @studenti.unical.it e-mail.</p>
+
+  <% if (errors.non_field_errors) { %>
+    <p class="form-error" role="alert"><%= errors.non_field_errors.join(' ') %></p>
+  <% } %>
+
+  <form method="post" action="/register" class="form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" name="firstName" value="<%= values.firstName || '' %>"
+               autocomplete="given-name" required maxlength="40">
+        <% if (errors.first_name) { %><p class="field-error"><%= errors.first_name.join(' ') %></p><% } %>
+      </div>
+      <div class="form-field">
+        <label for="lastName">Last name</label>
+        <input type="text" id="lastName" name="lastName" value="<%= values.lastName || '' %>"
+               autocomplete="family-name" required maxlength="40">
+        <% if (errors.last_name) { %><p class="field-error"><%= errors.last_name.join(' ') %></p><% } %>
+      </div>
+    </div>
+
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= values.username || '' %>"
+           autocomplete="username" required maxlength="150">
+    <% if (errors.username) { %><p class="field-error"><%= errors.username.join(' ') %></p><% } %>
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" value="<%= values.email || '' %>"
+           autocomplete="email" required maxlength="254" placeholder="name@studenti.unical.it">
+    <% if (errors.email) { %><p class="field-error"><%= errors.email.join(' ') %></p><% } %>
+
+    <label for="password1">Password</label>
+    <input type="password" id="password1" name="password1"
+           autocomplete="new-password" required maxlength="128">
+    <% if (errors.password1) { %><p class="field-error"><%= errors.password1.join(' ') %></p><% } %>
+
+    <label for="password2">Confirm password</label>
+    <input type="password" id="password2" name="password2"
+           autocomplete="new-password" required maxlength="128">
+    <% if (errors.password2) { %><p class="field-error"><%= errors.password2.join(' ') %></p><% } %>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+
+  <p class="form-footer">Already have an account? <a href="/login">Log in</a></p>
+</section>
+<%- include('../partials/footer') %>
