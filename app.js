@@ -11,6 +11,7 @@ const locals = require('./middleware/locals');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const pagesRouter = require('./routes/pages');
 const authRouter = require('./routes/auth');
+const professorsRouter = require('./routes/professors');
 
 var app = express();
 
@@ -61,6 +62,7 @@ app.use(locals);
 // routes
 app.use('/', pagesRouter);
 app.use('/', authRouter);
+app.use('/', professorsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

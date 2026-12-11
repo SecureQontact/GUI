@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<h1>Professors</h1>
+
+<section class="panel">
+  <% if (professors.length === 0) { %>
+    <p class="muted">No professors found.</p>
+  <% } else { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Username</th>
+            <% if (currentUser.role === 'Student') { %>
+              <th><span class="sr-only">Actions</span></th>
+            <% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% professors.forEach((p) => { %>
+            <tr>
+              <td><%= p.firstName || '-' %></td>
+              <td><%= p.lastName || '-' %></td>
+              <td class="muted"><%= p.username %></td>
+              <% if (currentUser.role === 'Student') { %>
+                <td class="table-action">
+                  <a class="btn btn-secondary btn-sm" href="/requests/new?professor=<%= p.id %>">Request contact</a>
+                </td>
+              <% } %>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <% if (hasPrevious || hasNext) { %>
+    <div class="pagination">
+      <% if (hasPrevious) { %>
+        <a class="btn btn-secondary btn-sm" href="/professors?page=<%= page - 1 %>">Previous</a>
+      <% } %>
+      <span class="muted">Page <%= page %></span>
+      <% if (hasNext) { %>
+        <a class="btn btn-secondary btn-sm" href="/professors?page=<%= page + 1 %>">Next</a>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
