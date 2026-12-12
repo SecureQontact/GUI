@@ -16,15 +16,52 @@
   <h1>Welcome, <%= displayName %>!</h1>
 
   <div class="dashboard">
+    <%
+      const isProfessor = currentUser.role === 'Professor';
+      const formatDate = (value) => new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    %>
     <section class="panel">
-    <% if (currentUser.role === 'Professor') { %>
-        <h2>Authorized students</h2>
-        <p class="muted">Students who can currently call you will appear here.</p>
-    <% } else { %>
-        <h2>Contacts</h2>
-        <p class="muted">Professors you can currently call will appear here.</p>
-    <% } %>
-    <a href="/requests">See all requests</a>
+      <h2><%= isProfessor ? 'Authorized students' : 'Contacts' %></h2>
+
+      <% if (approved.length === 0) { %>
+        <p class="muted">
+          <%= isProfessor
+            ? 'No student can call you right now.'
+            : 'You cannot call any professor right now. Send a request and wait for approval.' %>
+        </p>
+      <% } else { %>
+        <ul class="contact-list">
+          <% approved.forEach((r) => { %>
+            <li class="contact-item">
+              <div class="avatar avatar-sm">
+                <%= (isProfessor ? (r.student.firstName || r.student.username) : (professorNames[r.professorId] || 'P')).charAt(0).toUpperCase() %>
+              </div>
+              <div class="contact-info">
+                <% if (isProfessor) { %>
+                  <strong><%= [r.student.firstName, r.student.lastName].filter(Boolean).join(' ') || r.student.username %></strong>
+                  <span class="muted small">@<%= r.student.username %></span>
+                <% } else { %>
+                  <strong><%= professorNames[r.professorId] || ('Professor #' + r.professorId) %></strong>
+                <% } %>
+                <span class="muted small">Until <%= formatDate(r.expiresAt) %></span>
+              </div>
+              <form class="inline-form" method="post" action="/requests/<%= r.id %>/<%= isProfessor ? 'revoke' : 'call' %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <% if (isProfessor) { %>
+                  <button class="btn btn-danger btn-sm" type="submit">Revoke</button>
+                <% } else { %>
+                  <button class="btn btn-primary btn-sm" type="submit">Call</button>
+                <% } %>
+              </form>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+
+      <p class="panel-footer">
+        <a href="/requests">See all requests</a>
+        <% if (!isProfessor) { %> · <a href="/professors">Find a professor</a><% } %>
+      </p>
     </section>
 
     <aside class="panel profile-mini">

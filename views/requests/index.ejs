@@ -1,0 +1,112 @@
+<%- include('../partials/header') %>
+<%
+  const isStudent = currentUser.role === 'Student';
+  const isProfessor = currentUser.role === 'Professor';
+  const formatDate = (value) => value ? new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
+%>
+
+<h1><%= isProfessor ? 'Received requests' : 'My requests' %></h1>
+
+<section class="panel">
+  <% if (requests.length === 0) { %>
+    <p class="muted">
+      No requests yet.
+      <% if (isStudent) { %><a href="/professors">Find a professor</a> to send your first request.<% } %>
+    </p>
+  <% } else { %>
+    <div class="table-wrapper">
+      <table class="table requests-table">
+        <thead>
+          <tr>
+            <th><%= isProfessor ? 'Student' : 'Professor' %></th>
+            <th>Motivation</th>
+            <th>State</th>
+            <th>Details</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% requests.forEach((r) => { %>
+            <tr>
+              <td>
+                <% if (isProfessor) { %>
+                  <%= [r.student.firstName, r.student.lastName].filter(Boolean).join(' ') || r.student.username %>
+                  <div class="muted small"><%= r.student.username %></div>
+                <% } else { %>
+                  <%= professorNames[r.professorId] || ('Professor #' + r.professorId) %>
+                <% } %>
+                <div class="muted small">Sent <%= formatDate(r.createdAt) %></div>
+              </td>
+
+              <td class="motivation"><%= r.motivation %></td>
+
+              <td><span class="state state-<%= r.state.toLowerCase() %>"><%= r.state %></span></td>
+
+              <td class="small">
+                <% if (r.state === 'APPROVED') { %>
+                  Until <%= formatDate(r.expiresAt) %>
+                <% } else if (r.state === 'REJECTED' && r.rejectionReason) { %>
+                  <%= r.rejectionReason %>
+                <% } else { %>
+                  <span class="muted">-</span>
+                <% } %>
+              </td>
+
+              <td class="table-action">
+                <% if (isProfessor && r.state === 'PENDING') { %>
+                  <%# The hidden checkbox opens/closes the reject panel with CSS only (no JavaScript). %>
+                  <input class="reject-toggle sr-only" type="checkbox" id="reject-<%= r.id %>">
+
+                  <div class="action-buttons">
+                    <form class="inline-form" method="post" action="/requests/<%= r.id %>/approve">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <label class="sr-only" for="hours-<%= r.id %>">Hours</label>
+                      <input class="hours-input" id="hours-<%= r.id %>" type="number" name="hours" min="1" max="168" value="24" required>
+                      <span class="muted small">h</span>
+                      <button class="btn btn-primary btn-sm" type="submit">Approve</button>
+                    </form>
+                    <label class="btn btn-secondary btn-sm reject-open" for="reject-<%= r.id %>">Reject</label>
+                  </div>
+
+                  <form class="form reject-panel" method="post" action="/requests/<%= r.id %>/reject">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <label for="reason-<%= r.id %>">Reason for rejection</label>
+                    <textarea id="reason-<%= r.id %>" name="reason" rows="3" minlength="10" maxlength="500" required></textarea>
+                    <div class="reject-actions">
+                      <label class="btn btn-secondary btn-sm" for="reject-<%= r.id %>">Cancel</label>
+                      <button class="btn btn-danger btn-sm" type="submit">Confirm reject</button>
+                    </div>
+                  </form>
+                <% } else if (isProfessor && r.state === 'APPROVED') { %>
+                  <form class="inline-form" method="post" action="/requests/<%= r.id %>/revoke">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn-danger btn-sm" type="submit">Revoke</button>
+                  </form>
+                <% } else if (isStudent && r.state === 'APPROVED') { %>
+                  <form class="inline-form" method="post" action="/requests/<%= r.id %>/call">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn-primary btn-sm" type="submit">Call</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <% if (hasPrevious || hasNext) { %>
+    <div class="pagination">
+      <% if (hasPrevious) { %>
+        <a class="btn btn-secondary btn-sm" href="/requests?page=<%= page - 1 %>">Previous</a>
+      <% } %>
+      <span class="muted">Page <%= page %></span>
+      <% if (hasNext) { %>
+        <a class="btn btn-secondary btn-sm" href="/requests?page=<%= page + 1 %>">Next</a>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

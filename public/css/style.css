@@ -217,6 +217,58 @@ nav .nav-user { opacity: 0.85; }
 .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
 .form-actions .btn { margin-top: 0; }
 
+/* Requests page */
+.small { font-size: 0.85rem; }
+.requests-table td { vertical-align: top; }
+.requests-table .motivation { max-width: 320px; white-space: pre-line; overflow-wrap: anywhere; }
+.state {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.state-pending { background: #fef3c7; color: #92400e; }
+.state-approved { background: var(--success-bg); color: var(--success); }
+.state-rejected { background: var(--danger-bg); color: var(--danger); }
+.state-expired,
+.state-revoked { background: #e5e7eb; color: #374151; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #991b1b; }
+.inline-form { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; }
+.inline-form .btn { margin-top: 0; }
+.hours-input {
+  width: 4.5rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.action-buttons { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; }
+.reject-panel { display: none; margin-top: 0.75rem; min-width: 260px; text-align: left; }
+.reject-panel label { margin-top: 0; }
+.reject-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.reject-actions .btn { margin: 0; font-weight: 400; }
+/* Checkbox checked -> show the reject panel and hide the "Reject" button */
+.reject-toggle:checked ~ .reject-panel { display: flex; }
+.reject-toggle:checked ~ .action-buttons .reject-open { display: none; }
+.reject-toggle:focus-visible ~ .action-buttons .reject-open { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Home - approved contacts */
+.contact-list { list-style: none; margin: 0; padding: 0; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-item:last-child { border-bottom: none; }
+.avatar.avatar-sm { width: 40px; height: 40px; font-size: 1rem; margin-bottom: 0; flex-shrink: 0; }
+.contact-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.panel-footer { margin: 1rem 0 0; }
+
 /* Hidden text for screen readers only */
 .sr-only {
   position: absolute;
