@@ -3,7 +3,7 @@ const api = require('./apiClient');
 function toRequest(r) {
     return {
         id: r.id,
-        state: r.state,
+        state: r.state === 'APPROVED' && new Date(r.expires_at) <= new Date() ? 'EXPIRED' : r.state,
         motivation: r.motivation,
         rejectionReason: r.rejection_reason,
         expiresAt: r.expires_at,
@@ -16,6 +16,27 @@ function toRequest(r) {
             lastName: r.student.last_name
         }
     };
+}
+
+// Returns every request that is APPROVED and not yet expired (all pages).
+async function listActive(token) {
+    const active = [];
+    const now = new Date();
+    let page = 1;
+    let hasNext = true;
+
+    while (hasNext) {
+        const result = await listMine(token, page);
+        result.requests.forEach((r) => {
+            if (r.state === 'APPROVED' && new Date(r.expiresAt) > now) {
+                active.push(r);
+            }
+        });
+        hasNext = result.hasNext;
+        page++;
+    }
+
+    return active;
 }
 
 async function create(token, professorId, motivation) {
@@ -53,4 +74,4 @@ async function initiateCall(token, id) {
     return api.post(`/calls/${id}/initiate/`, {}, { token });
 }
 
-module.exports = { create, listMine, approve, reject, revoke, initiateCall };
+module.exports = { listActive, create, listMine, approve, reject, revoke, initiateCall };

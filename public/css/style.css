@@ -255,6 +255,20 @@ nav .nav-user { opacity: 0.85; }
 .reject-toggle:checked ~ .action-buttons .reject-open { display: none; }
 .reject-toggle:focus-visible ~ .action-buttons .reject-open { outline: 2px solid var(--primary); outline-offset: 2px; }
 
+/* Home - approved contacts */
+.contact-list { list-style: none; margin: 0; padding: 0; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-item:last-child { border-bottom: none; }
+.avatar.avatar-sm { width: 40px; height: 40px; font-size: 1rem; margin-bottom: 0; flex-shrink: 0; }
+.contact-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.panel-footer { margin: 1rem 0 0; }
+
 /* Hidden text for screen readers only */
 .sr-only {
   position: absolute;
