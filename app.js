@@ -40,6 +40,14 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
+// duplicated fields (a=1&a=2) become arrays: accept only plain strings
+app.use((req, res, next) => {
+  const valid = Object.values(req.body || {}).every((value) => typeof value === 'string');
+  if (!valid) {
+    return res.status(400).render('error', { title: 'Bad request', message: 'Invalid form data.' });
+  }
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(cookieParser())
 
